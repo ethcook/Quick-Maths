@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMaths - Practice</title>
+    <script>
+        // Apply dark mode immediately to prevent white flash
+        (function() {
+            const settings = JSON.parse(localStorage.getItem('quickmathsSettings'));
+            if (settings && settings.darkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">QuickMaths</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="practice.html">Practice</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Practice Section -->
+    <section id="practice" class="practice">
+        <div class="container">
+            <h2>Practice Mathematics</h2>
+            
+            <!-- Category and Difficulty Selection -->
+            <div class="practice-controls">
+                <div class="control-group">
+                    <label>Select Topic:</label>
+                    <select id="categorySelect">
+                        <option value="arithmetic">Arithmetic</option>
+                        <option value="algebra">Algebra</option>
+                        <option value="geometry">Geometry</option>
+                        <option value="exponents">Exponents & Roots</option>
+                        <option value="fractions">Fractions</option>
+                        <option value="decimals">Decimals</option>
+                        <option value="percentages">Percentages</option>
+                        <option value="trigonometry">Trigonometry</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Difficulty:</label>
+                    <select id="difficultySelect">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="impossible">Impossible</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Number of Questions:</label>
+                    <select id="questionsSelect">
+                        <option value="3">3 Questions</option>
+                        <option value="5" selected>5 Questions</option>
+                        <option value="10">10 Questions</option>
+                        <option value="15">15 Questions</option>
+                    </select>
+                </div>
+                <button class="btn-start" onclick="startPractice()">Start Practice</button>
+            </div>
+
+            <!-- Practice Interface -->
+            <div id="practiceInterface" class="practice-interface" style="display: none;">
+                <div class="practice-header">
+                    <div class="score-info">
+                        <div class="stat">
+                            <span class="label">Score:</span>
+                            <span class="value" id="score">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Streak:</span>
+                            <span class="value" id="streak">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Question:</span>
+                            <span class="value"><span id="questionNum">1</span>/5</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Time Left:</span>
+                            <span class="value" id="timer">—</span>
+                        </div>
+                    </div>
+                    <button class="btn-quit" onclick="quitPractice()">Quit</button>
+                </div>
+
+                <!-- Problem Display -->
+                <div class="problem-box">
+                    <div class="problem-text" id="problemText">Problem loading...</div>
+                    <div class="answer-input-group">
+                        <input type="text" id="answerInput" placeholder="Enter your answer" onkeypress="checkAnswer(event)">
+                        <button class="btn-submit" onclick="submitAnswer()">Submit</button>
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="results-screen" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <div class="results-content">
+                    <div class="result-stat">
+                        <span class="result-label">Final Score:</span>
+                        <span class="result-value" id="finalScore">0</span>/5
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Accuracy:</span>
+                        <span class="result-value" id="accuracy">0</span>%
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Best Streak:</span>
+                        <span class="result-value" id="bestStreak">0</span>
+                    </div>
+                    <button class="btn-restart" onclick="resetPractice()">Practice Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 QuickMaths. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@ethcook" title="YouTube">YouTube</a>
+            </div>
+            <p>Made by Ethan Cook</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

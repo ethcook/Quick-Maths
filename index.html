@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMaths - Master Mathematics Online</title>
+    <script>
+        // Apply dark mode immediately to prevent white flash
+        (function() {
+            const settings = JSON.parse(localStorage.getItem('quickmathsSettings'));
+            if (settings && settings.darkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">QuickMaths</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="practice.html">Practice</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Master Mathematics, Master Your Future</h1>
+                <p>Learn advanced math concepts with interactive lessons and expert guidance</p>
+                <button class="cta-button">Get Started →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Why Choose QuickMaths?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">�</div>
+                    <h3>Interactive Lessons</h3>
+                    <p>Engage with dynamic, step-by-step lessons covering algebra, geometry, calculus, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Practice Problems</h3>
+                    <p>Thousands of problems with instant feedback and detailed solutions to master every topic.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your improvement with detailed analytics and personalized learning paths.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Expert Tutors</h3>
+                    <p>Connect with experienced mathematicians for live tutoring sessions and personalized help.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About QuickMaths</h2>
+            <p>QuickMaths is dedicated to making mathematics accessible and enjoyable for students of all levels. Our platform combines interactive learning with proven teaching methods to help you succeed in mathematics and build confidence in problem-solving.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 QuickMaths. All rights reserved.</p>
+            <p>Made by Ethan Cook</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@ethcook" title="YouTube">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

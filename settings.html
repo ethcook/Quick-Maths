@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMaths - Settings</title>
+    <script>
+        // Apply dark mode immediately to prevent white flash
+        (function() {
+            const settings = JSON.parse(localStorage.getItem('quickmathsSettings'));
+            if (settings && settings.darkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">QuickMaths</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="practice.html">Practice</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Settings Section -->
+    <section id="settings" class="settings">
+        <div class="container">
+            <h2>Personalization Settings</h2>
+            
+            <!-- Theme Settings -->
+            <div class="settings-card">
+                <h3>Appearance</h3>
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label class="setting-label">Dark Mode</label>
+                        <p class="setting-description">Switch between light and dark theme</p>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle" class="toggle-input">
+                        <label for="darkModeToggle" class="toggle-label"></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Settings -->
+            <div class="settings-card">
+                <h3>Quiz Preferences</h3>
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label class="setting-label">Sound Effects</label>
+                        <p class="setting-description">Enable/disable sound feedback</p>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="soundToggle" class="toggle-input" checked>
+                        <label for="soundToggle" class="toggle-label"></label>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label class="setting-label">Show Answer Hints</label>
+                        <p class="setting-description">Display hints when answering questions</p>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="hintsToggle" class="toggle-input">
+                        <label for="hintsToggle" class="toggle-label"></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Settings -->
+            <div class="settings-card">
+                <h3>Account</h3>
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label class="setting-label">Username</label>
+                        <p class="setting-description">Your profile name</p>
+                    </div>
+                    <input type="text" id="usernameInput" class="settings-input" placeholder="Enter username">
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <div class="settings-card">
+                <h3>Data</h3>
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label class="setting-label">Reset All Settings</label>
+                        <p class="setting-description">Restore default settings</p>
+                    </div>
+                    <button class="btn-reset-settings" onclick="resetAllSettings()">Reset to Default</button>
+                </div>
+            </div>
+
+            <!-- Save Status -->
+            <div class="save-status" id="saveStatus"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 QuickMaths. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com" title="YouTube">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load settings on page load
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('quickmathsSettings')) || {
+                darkMode: false,
+                soundEnabled: true,
+                hintsEnabled: false,
+                username: 'Student'
+            };
+
+            document.getElementById('darkModeToggle').checked = settings.darkMode;
+            document.getElementById('soundToggle').checked = settings.soundEnabled;
+            document.getElementById('hintsToggle').checked = settings.hintsEnabled;
+            document.getElementById('usernameInput').value = settings.username;
+
+            applyDarkMode(settings.darkMode);
+        }
+
+        // Save settings whenever they change
+        document.getElementById('darkModeToggle').addEventListener('change', function() {
+            saveSettings();
+            applyDarkMode(this.checked);
+        });
+
+        document.getElementById('soundToggle').addEventListener('change', saveSettings);
+        document.getElementById('hintsToggle').addEventListener('change', saveSettings);
+        document.getElementById('usernameInput').addEventListener('change', saveSettings);
+        document.getElementById('usernameInput').addEventListener('input', saveSettings);
+
+        function saveSettings() {
+            const settings = {
+                darkMode: document.getElementById('darkModeToggle').checked,
+                soundEnabled: document.getElementById('soundToggle').checked,
+                hintsEnabled: document.getElementById('hintsToggle').checked,
+                username: document.getElementById('usernameInput').value || 'Student'
+            };
+
+            localStorage.setItem('quickmathsSettings', JSON.stringify(settings));
+            
+            // Show save confirmation
+            const statusEl = document.getElementById('saveStatus');
+            statusEl.textContent = '✓ Settings saved';
+            statusEl.style.display = 'block';
+            setTimeout(() => {
+                statusEl.style.display = 'none';
+            }, 2000);
+        }
+
+        function applyDarkMode(enabled) {
+            if (enabled) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        }
+
+        function resetAllSettings() {
+            if (confirm('Reset all settings to default? This will not delete your progress.')) {
+                localStorage.removeItem('quickmathsSettings');
+                loadSettings();
+                alert('Settings reset to default!');
+            }
+        }
+
+        // Load settings when page loads
+        window.addEventListener('load', loadSettings);
+
+        // Also apply dark mode on all pages automatically
+        window.addEventListener('load', () => {
+            const settings = JSON.parse(localStorage.getItem('quickmathsSettings')) || { darkMode: false };
+            applyDarkMode(settings.darkMode);
+        });
+    </script>
+</body>
+</html>

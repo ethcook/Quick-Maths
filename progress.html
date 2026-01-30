@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMaths - Your Progress</title>
+    <script>
+        // Apply dark mode immediately to prevent white flash
+        (function() {
+            const settings = JSON.parse(localStorage.getItem('quickmathsSettings'));
+            if (settings && settings.darkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">QuickMaths</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="practice.html">Practice</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Progress Section -->
+    <section id="progress" class="progress">
+        <div class="container">
+            <h2>Your Progress</h2>
+            
+            <!-- Points Display -->
+            <div class="points-display">
+                <div class="points-card">
+                    <div class="points-label">Total XP</div>
+                    <div class="points-value" id="totalPoints">0</div>
+                    <div class="points-icon">⭐</div>
+                </div>
+            </div>
+
+            <!-- Level Display -->
+            <div class="stats-section">
+                <h3>Level</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Current Level</span>
+                        <span class="stat-value" id="currentLevel">Bronze</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">XP to Next</span>
+                        <span class="stat-value" id="xpToNext">0</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="levelProgressFill"></div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-section">
+                <h3>Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Questions</span>
+                        <span class="stat-value" id="totalQuestions">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Correct Answers</span>
+                        <span class="stat-value" id="correctAnswers">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accuracy">0%</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Sessions</span>
+                        <span class="stat-value" id="sessions">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic Breakdown -->
+            <div class="topics-section">
+                <h3>Points by Topic</h3>
+                <div class="topics-grid" id="topicsGrid">
+                    <!-- Topics will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Reset Progress Button -->
+            <div class="action-buttons">
+                <button class="btn-reset" onclick="resetProgress()">Reset Progress</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 QuickMaths. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com" title="YouTube">YouTube</a>
+            </div>
+            <p>Made by Ethan Cook</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load and display progress
+        function loadProgress() {
+            const stats = getProgressStats();
+            document.getElementById('totalPoints').textContent = stats.totalPoints;
+            document.getElementById('totalQuestions').textContent = stats.totalQuestions;
+            document.getElementById('correctAnswers').textContent = stats.correctAnswers;
+            document.getElementById('accuracy').textContent = stats.accuracy + '%';
+            document.getElementById('sessions').textContent = stats.sessions;
+
+            document.getElementById('currentLevel').textContent = stats.level.name;
+            document.getElementById('xpToNext').textContent = stats.level.xpToNext;
+            document.getElementById('levelProgressFill').style.width = stats.level.progressPercent + '%';
+            
+            // Display topic breakdown
+            const topicsGrid = document.getElementById('topicsGrid');
+            topicsGrid.innerHTML = '';
+            
+            if (Object.keys(stats.topicPoints).length === 0) {
+                topicsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">No practice sessions yet. Start practicing to earn points!</p>';
+            } else {
+                for (const [topic, points] of Object.entries(stats.topicPoints)) {
+                    const card = document.createElement('div');
+                    card.className = 'topic-card';
+                    card.innerHTML = `
+                        <div class="topic-name">${topic.charAt(0).toUpperCase() + topic.slice(1)}</div>
+                        <div class="topic-points">${points}</div>
+                        <div class="topic-points-label">points</div>
+                    `;
+                    topicsGrid.appendChild(card);
+                }
+            }
+        }
+
+        function getProgressStats() {
+            const progressData = JSON.parse(localStorage.getItem('quickmathsProgress')) || {
+                totalPoints: 0,
+                totalQuestions: 0,
+                correctAnswers: 0,
+                sessions: 0,
+                topicPoints: {}
+            };
+
+            const accuracy = progressData.totalQuestions > 0 
+                ? Math.round((progressData.correctAnswers / progressData.totalQuestions) * 100)
+                : 0;
+
+            const level = getLevelInfo(progressData.totalPoints);
+            
+            return {
+                ...progressData,
+                accuracy: accuracy,
+                level: level
+            };
+        }
+
+        function getLevelInfo(xp) {
+            const tiers = [
+                { name: 'Bronze', min: 0, max: 99 },
+                { name: 'Silver', min: 100, max: 299 },
+                { name: 'Gold', min: 300, max: 699 },
+                { name: 'Diamond', min: 700, max: Infinity }
+            ];
+
+            const current = tiers.find(t => xp >= t.min && xp <= t.max) || tiers[0];
+            const next = tiers.find(t => t.min > current.min);
+
+            const currentRange = current.max === Infinity ? 100 : (current.max - current.min + 1);
+            const progressInTier = current.max === Infinity ? 100 : Math.min(xp - current.min, currentRange);
+            const progressPercent = current.max === Infinity ? 100 : Math.round((progressInTier / currentRange) * 100);
+
+            return {
+                name: current.name,
+                xpToNext: next ? Math.max(next.min - xp, 0) : 0,
+                progressPercent: progressPercent
+            };
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all your progress? This cannot be undone.')) {
+                localStorage.removeItem('quickmathsProgress');
+                loadProgress();
+                alert('Progress has been reset!');
+            }
+        }
+
+        // Load progress when page loads
+        window.addEventListener('load', loadProgress);
+    </script>
+</body>
+</html>
